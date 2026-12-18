@@ -58,7 +58,9 @@
 
 ## สำหรับผู้พัฒนา
 - สร้าง: `node desktop/build.js` → `dist/index.html`
-- แพ็ก Windows: ติดตั้ง `electron@33 @electron/packager@18` แล้ว `node desktop/package-win.js <โฟลเดอร์> out`
+- แพ็ก Windows (ไม่ต้องใช้ GitHub): ติดตั้ง Node.js แล้วดับเบิลคลิก `build-exe.bat` ผลอยู่ที่ `out\win\SchoolProcurement-win32-x64\SchoolProcurement.exe`
+- ทางเลือก: อัปโหลดทั้งโฟลเดอร์ขึ้น GitHub (Private) แล้วกด Actions → Build exe → Run workflow (ไฟล์ `.github/workflows/build-exe.yml`) ดาวน์โหลดผลจาก Artifacts
+- ทางเดิม (มือ): `node desktop/package-win.js <โฟลเดอร์ที่ติดตั้ง electron@33 @electron/packager@18> out`
 - ทดสอบ: `node tests/run-tests.js`, `phase3-tests.js`, `phase4-tests.js`, `local-tests.js`, `stage1-tests.js`, `stage2-tests.js`, `stage3-tests.js`, `phase5-tests.js`, `phase6-tests.js`, `phase7-tests.js`, `phase8-tests.js` (หน้าเว็บ: `local-ui-test.js`, `local-ui-inv.js`), `phase5-tests.js`; หน้าเว็บ `node tests/local-ui-test.js <โฟลเดอร์ภาพ>` (และ `ui-test*.js` ของเวอร์ชัน Google); Electron `xvfb-run -a node tests/electron-test.js <โฟลเดอร์ electron>`
 
 ## ข้อจำกัด
