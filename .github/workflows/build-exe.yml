@@ -1,0 +1,20 @@
+# สร้าง .exe อัตโนมัติบน GitHub (ไม่ต้องติดตั้งอะไรในเครื่อง) กด Actions > Build exe > Run workflow
+name: Build exe
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: |
+          mkdir tools
+          cd tools
+          npm init -y
+          npm install electron@33 @electron/packager@18
+      - run: node desktop/package-win.js tools out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SchoolProcurement-win
+          path: out/win/SchoolProcurement-win32-x64
