@@ -1,0 +1,10 @@
+{
+  "name": "school-procurement",
+  "productName": "ระบบพัสดุโรงเรียน",
+  "version": "4.3.0",
+  "description": "ระบบบริหารงานจัดซื้อจัดจ้างและพัสดุโรงเรียน (ใช้คนเดียว ออฟไลน์)",
+  "main": "main.js",
+  "author": "School Procurement",
+  "license": "UNLICENSED",
+  "private": true
+}
